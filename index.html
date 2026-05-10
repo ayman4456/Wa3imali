@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استراحة الوعي المالي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0d1f3c;
+      --blue-700: #102a52;
+      --blue-600: #1a3d6e;
+      --blue-500: #1e50a2;
+      --blue-400: #2d6fd4;
+      --blue-300: #5b9cf6;
+      --blue-200: #93c5fd;
+      --blue-100: #dbeafe;
+      --accent:   #38bdf8;
+      --white:    #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      min-height: 100vh;
+      background: #0c1a35;
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── Background ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    /* Solid blue top-hero band */
+    .bg-canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 80% 10%, rgba(45,111,212,0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 10% 80%, rgba(14,165,233,0.18) 0%, transparent 55%);
+    }
+    .bg-canvas::after { content: none; }
+    .bg-orb-1 {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,80,162,0.22) 0%, transparent 65%);
+      top: -200px; right: -120px;
+      animation: floatA 22s ease-in-out infinite alternate;
+    }
+    .bg-orb-2 {
+      position: absolute; width: 450px; height: 450px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 65%);
+      bottom: -120px; left: -100px;
+      animation: floatB 26s ease-in-out infinite alternate;
+    }
+    .bg-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.09) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+    @keyframes floatA { from{transform:translate(0,0) scale(1)} to{transform:translate(25px,35px) scale(1.06)} }
+    @keyframes floatB { from{transform:translate(0,0) scale(1)} to{transform:translate(-20px,-30px) scale(1.08)} }
+
+    /* ── Page ── */
+    .page {
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 0 auto;
+      padding: 52px 24px 48px;
+    }
+
+    @keyframes riseIn {
+      from { opacity:0; transform:translateY(36px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 48px;
+      padding: 48px 52px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #1035699e 0%, #1a4fa8cc 50%, #0d3580b3 100%);
+      background-color: #122d62;
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 80px rgba(8,16,36,0.55), inset 0 1px 0 rgba(255,255,255,0.1);
+      animation: riseIn 0.85s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .week-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #ffffff;
+      padding: 7px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+      margin-bottom: 22px;
+    }
+    .week-pill .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)}
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6.5vw, 72px);
+      font-weight: 700; line-height: 1.12;
+      letter-spacing: -1.5px; margin-bottom: 18px;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #7dd3fc;
+      -webkit-text-fill-color: #7dd3fc;
+    }
+    .hero-desc {
+      font-size: 17px; font-weight: 400;
+      color: rgba(255,255,255,0.88); line-height: 1.85; max-width: 520px;
+    }
+
+    .hero-badge {
+      flex-shrink: 0; width: 128px; height: 128px; border-radius: 30px;
+      background: linear-gradient(135deg, #1a4aaa, #2d6fd4);
+      border: 2px solid rgba(255,255,255,0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      box-shadow: 0 20px 60px rgba(10,22,40,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+      animation: riseIn 0.85s 0.12s cubic-bezier(.22,1,.36,1) both;
+    }
+    .hero-badge-num { font-size: 42px; font-weight: 700; line-height: 1; color: #ffffff; }
+    .hero-badge-txt { font-size: 13px; color: rgba(255,255,255,0.90); font-weight: 600; text-align: center; line-height: 1.45; }
+
+    .tags-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 52px;
+      animation: riseIn 0.8s 0.18s cubic-bezier(.22,1,.36,1) both;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px 20px; border-radius: 14px;
+      font-size: 14px; font-weight: 700;
+      background: linear-gradient(135deg, #1a4aaa, #1e50a2);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(10,20,60,0.30);
+      transition: transform 0.25s, box-shadow 0.25s; cursor: default;
+    }
+    .tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(10,20,60,0.40);
+      border-color: rgba(255,255,255,0.45);
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px;
+      animation: riseIn 0.8s 0.24s cubic-bezier(.22,1,.36,1) both;
+    }
+    .section-line { flex:1; height:1px; background: linear-gradient(90deg, rgba(255,255,255,0.25), transparent); }
+    .section-label { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #ffffff; text-transform: uppercase; white-space: nowrap; }
+
+    /* ── CARDS ── */
+    .cards {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 20px; margin-bottom: 30px;
+    }
+
+    .card {
+      border-radius: 26px; overflow: hidden;
+      background: rgba(255,255,255,0.97);
+      color: var(--blue-900);
+      box-shadow: 0 2px 0 rgba(255,255,255,0.5) inset, 0 24px 64px rgba(10,22,40,0.45);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease;
+      animation: riseIn 0.8s calc(0.3s + var(--i)*0.13s) cubic-bezier(.22,1,.36,1) both;
+    }
+    .card:hover {
+      transform: translateY(-16px) scale(1.02);
+      box-shadow: 0 2px 0 rgba(255,255,255,0.6) inset,
+                  0 40px 90px rgba(10,22,40,0.5),
+                  0 0 0 1.5px rgba(56,189,248,0.45);
+    }
+
+    /* Card colored header */
+    .card-head {
+      position: relative; padding: 28px 26px 26px; overflow: hidden;
+    }
+    .c1 .card-head { background: linear-gradient(135deg, #1e50a2 0%, #2d6fd4 100%); }
+    .c2 .card-head { background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%); }
+    .c3 .card-head { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
+
+    .card-head::before {
+      content:""; position:absolute;
+      width:170px; height:170px; border-radius:50%;
+      background:rgba(255,255,255,0.09);
+      top:-55px; left:-45px;
+    }
+    .card-head::after {
+      content:""; position:absolute;
+      width:95px; height:95px; border-radius:50%;
+      background:rgba(255,255,255,0.07);
+      bottom:-32px; right:18px;
+    }
+
+    .card-icon {
+      position:relative; z-index:1;
+      width:58px; height:58px; border-radius:15px;
+      background:rgba(255,255,255,0.17);
+      border:1px solid rgba(255,255,255,0.26);
+      display:flex; align-items:center; justify-content:center;
+      font-size:27px; margin-bottom:14px;
+    }
+    .card-level {
+      position:relative; z-index:1;
+      display:inline-block;
+      background:rgba(255,255,255,0.17);
+      border:1px solid rgba(255,255,255,0.28);
+      color:rgba(255,255,255,0.95);
+      padding:4px 13px; border-radius:999px;
+      font-size:11px; font-weight:600; letter-spacing:0.5px;
+      margin-bottom:10px;
+    }
+    .card-title {
+      position:relative; z-index:1;
+      font-size:20px; font-weight:700;
+      color:var(--white); line-height:1.35;
+    }
+
+    /* Card blue body */
+    .c1 .card-body { padding: 22px 26px 26px; background: linear-gradient(160deg, #1a3f8f, #1e50a2); }
+    .c2 .card-body { padding: 22px 26px 26px; background: linear-gradient(160deg, #0c4a7a, #0369a1); }
+    .c3 .card-body { padding: 22px 26px 26px; background: linear-gradient(160deg, #1a3bbd, #1d4ed8); }
+
+    .card-desc {
+      font-size:15px; line-height:1.85;
+      color:#ffffff; font-weight:400; margin-bottom:20px;
+    }
+
+    .card-features {
+      list-style:none; display:flex; flex-direction:column; gap:9px; margin-bottom:24px;
+    }
+    .card-features li {
+      display:flex; align-items:center; gap:10px;
+      font-size:14px; color:#ffffff; font-weight:500;
+    }
+    .chk {
+      flex-shrink:0; width:20px; height:20px; border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:11px; color:#fff; font-weight:700;
+    }
+    .c1 .chk { background:rgba(255,255,255,0.25); border:1px solid rgba(255,255,255,0.40); }
+    .c2 .chk { background:rgba(255,255,255,0.25); border:1px solid rgba(255,255,255,0.40); }
+    .c3 .chk { background:rgba(255,255,255,0.25); border:1px solid rgba(255,255,255,0.40); }
+
+    .btn {
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      text-decoration:none; padding:13px 20px; border-radius:14px;
+      font-size:15px; font-weight:700;
+      font-family:"IBM Plex Sans Arabic", sans-serif;
+      color:#0d2151;
+      background: #ffffff;
+      transition: all 0.3s cubic-bezier(.22,1,.36,1);
+      position:relative; overflow:hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .btn::after {
+      content:""; position:absolute; inset:0;
+      background:rgba(255,255,255,0.3);
+      transform:translateY(100%); transition:transform 0.3s ease;
+    }
+    .btn:hover::after { transform:translateY(0); }
+    .c1 .btn { color:#1e50a2; }
+    .c2 .btn { color:#0369a1; }
+    .c3 .btn { color:#1d4ed8; }
+    .btn:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.32); }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:14px; margin-bottom:28px;
+      animation: riseIn 0.8s 0.62s cubic-bezier(.22,1,.36,1) both;
+    }
+    .stat-block {
+      padding:22px 16px; border-radius:18px;
+      background: linear-gradient(135deg, #133580, #1a4aaa);
+      border:1px solid rgba(255,255,255,0.22);
+      text-align:center;
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 28px rgba(10,20,60,0.35);
+    }
+    .stat-block:hover {
+      transform:translateY(-5px);
+      box-shadow: 0 16px 40px rgba(10,20,60,0.45);
+      border-color:rgba(255,255,255,0.38);
+    }
+    .stat-icon { font-size:24px; margin-bottom:10px; }
+    .stat-val {
+      font-size:30px; font-weight:700; line-height:1.1; margin-bottom:5px;
+      color: #ffffff;
+    }
+    .stat-label { font-size:13px; color:rgba(255,255,255,0.85); font-weight:600; }
+
+    /* ── Footer ── */
+    .footer {
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:12px;
+      padding:20px 28px; border-radius:18px;
+      background: linear-gradient(135deg, #133580, #1a4aaa);
+      border:1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 8px 28px rgba(10,20,60,0.35);
+      animation: riseIn 0.8s 0.72s cubic-bezier(.22,1,.36,1) both;
+    }
+    .footer-left { display:flex; align-items:center; gap:12px; }
+    .footer-avatar {
+      width:42px; height:42px; border-radius:12px;
+      background:rgba(255,255,255,0.18);
+      display:flex; align-items:center; justify-content:center;
+      font-size:20px; border:1px solid rgba(255,255,255,0.30);
+    }
+    .footer-name { font-size:16px; font-weight:700; color:#ffffff; }
+    .footer-role { font-size:13px; color:rgba(255,255,255,0.82); font-weight:500; margin-top:3px; }
+    .footer-right {
+      display:flex; align-items:center; gap:8px;
+      font-size:14px; color:#ffffff; font-weight:600;
+    }
+    .footer-right .dot {
+      width:7px; height:7px; border-radius:50%;
+      background:var(--accent); animation:blink 2s ease-in-out infinite;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns:1fr; padding: 36px 28px; }
+      .hero-badge { display:none; }
+      .cards { grid-template-columns:1fr; }
+      .stats-bar { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width: 520px) {
+      .page { padding:28px 14px; }
+      .hero { padding:28px 20px; }
+      .hero h1 { font-size:34px; letter-spacing:-0.5px; }
+      .footer { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <div class="bg-orb-1"></div>
+    <div class="bg-orb-2"></div>
+  </div>
+
+  <main class="page">
+
+```
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-text">
+    <div class="week-pill"><span class="dot"></span>الأسبوع الرابع عشر</div>
+    <h1>استراحة<br><em>الوعي المالي</em></h1>
+    <p class="hero-desc">عروض تقديمية تفاعلية لتعزيز الثقافة المالية لدى الطلاب في جميع المراحل الدراسية — بأسلوب واضح وممتع.</p>
+  </div>
+  <div class="hero-badge">
+    <span class="hero-badge-num">١٤</span>
+    <span class="hero-badge-txt">أسبوع<br>وعي مالي</span>
+  </div>
+</header>
+
+<!-- TAGS -->
+<div class="tags-row">
+  <span class="tag">💡 وعي مالي</span>
+  <span class="tag">💰 مهارات الادخار</span>
+  <span class="tag">🛒 استهلاك ذكي</span>
+  <span class="tag">📊 تخطيط مالي</span>
+  <span class="tag">🎯 قرارات رشيدة</span>
+</div>
+
+<!-- SECTION HEADER -->
+<div class="section-header">
+  <span class="section-label">اختر مرحلتك الدراسية</span>
+  <div class="section-line"></div>
+</div>
+
+<!-- CARDS -->
+<section class="cards">
+
+  <article class="card c1" style="--i:0">
+    <div class="card-head">
+      <div class="card-icon">🌱</div>
+      <div class="card-level">المرحلة الابتدائية</div>
+      <h2 class="card-title">عرض الصفوف المبكرة</h2>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">محتوى مصمم للطلاب الصغار بأسلوب مبسّط وجذاب يزرع بذور الوعي المالي منذ الصغر.</p>
+      <ul class="card-features">
+        <li><span class="chk">✓</span>قصص وألعاب تفاعلية</li>
+        <li><span class="chk">✓</span>مفاهيم مالية أساسية</li>
+        <li><span class="chk">✓</span>أسلوب بصري جذاب</li>
+      </ul>
+      <a class="btn" href="https://drive.google.com/drive/folders/1S1MjrXwxA2LuXvBQSqCEVWDFo-urIdoT" target="_blank">
+        الدخول إلى العرض <span>←</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="card c2" style="--i:1">
+    <div class="card-head">
+      <div class="card-icon">📘</div>
+      <div class="card-level">المرحلة المتوسطة</div>
+      <h2 class="card-title">عرض الصفوف العليا</h2>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">عرض تفاعلي يربط مفاهيم الإنفاق والادخار والاستهلاك الواعي بحياة الطالب اليومية.</p>
+      <ul class="card-features">
+        <li><span class="chk">✓</span>سيناريوهات واقعية</li>
+        <li><span class="chk">✓</span>مقارنة الإنفاق والادخار</li>
+        <li><span class="chk">✓</span>تمارين تطبيقية</li>
+      </ul>
+      <a class="btn" href="https://drive.google.com/drive/folders/1efGDlkRfiCMWCSuSbaSIQBDz7xTJgFAY" target="_blank">
+        الدخول إلى العرض <span>←</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="card c2" style="--i:2">
+    <div class="card-head">
+      <div class="card-icon">🧠</div>
+      <div class="card-level">المرحلة المتوسطة</div>
+      <h2 class="card-title">عرض تقديمي المرحلة المتوسطة</h2>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">عرض تفاعلي مناسب لطلاب المرحلة المتوسطة، يربط الوعي المالي بالتخطيط، واتخاذ القرار، والتمييز بين الحاجة والرغبة.</p>
+      <ul class="card-features">
+        <li><span class="chk">✓</span>التمييز بين الحاجة والرغبة</li>
+        <li><span class="chk">✓</span>مهارات اتخاذ القرار المالي</li>
+        <li><span class="chk">✓</span>التخطيط المالي الشخصي</li>
+      </ul>
+      <a class="btn" href="https://drive.google.com/drive/folders/1te_qvIiJQAYhCFaxohMSfIEtGuFyOc96" target="_blank">
+        الدخول إلى العرض <span>←</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="card c3" style="--i:3">
+    <div class="card-head">
+      <div class="card-icon">🎓</div>
+      <div class="card-level">المرحلة الثانوية</div>
+      <h2 class="card-title">عرض المرحلة الثانوية</h2>
+    </div>
+    <div class="card-body">
+      <p class="card-desc">محتوى أعمق يناسب طلاب الثانوية، يركز على القرارات المالية الذكية والمسؤولية الشخصية.</p>
+      <ul class="card-features">
+        <li><span class="chk">✓</span>التخطيط المالي المستقبلي</li>
+        <li><span class="chk">✓</span>الاستثمار والادخار الذكي</li>
+        <li><span class="chk">✓</span>المسؤولية المالية الشخصية</li>
+      </ul>
+      <a class="btn" href="https://drive.google.com/drive/folders/16VAMyXmLSAWFayF5745BgazyoUPzSv0f" target="_blank">
+        الدخول إلى العرض <span>←</span>
+      </a>
+    </div>
+  </article>
+
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-block">
+    <div class="stat-icon">📋</div>
+    <div class="stat-val">٤</div>
+    <div class="stat-label">عروض متخصصة</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-icon">🏫</div>
+    <div class="stat-val">٣</div>
+    <div class="stat-label">مراحل دراسية</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-icon">📅</div>
+    <div class="stat-val">١٤</div>
+    <div class="stat-label">أسبوع من التعلم</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-icon">🎁</div>
+    <div class="stat-val">١٠٠٪</div>
+    <div class="stat-label">مجاني وتفاعلي</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    <div class="footer-avatar">👨‍💼</div>
+    <div>
+      <div class="footer-name">تصميم رائد النشاط : أيمن الصاعدي</div>
+      <div class="footer-role">الأسبوع الرابع عشر · نشاط الوعي المالي</div>
+    </div>
+  </div>
+  <div class="footer-right">
+    <span class="dot"></span>
+    استراحة الوعي المالي
+  </div>
+</footer>
+```
+
+  </main>
+</body>
+</html>
